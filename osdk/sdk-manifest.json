@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ongakuka-shokunou-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOngakukaShokunou",
+  "ontologySha256": "565f2263a7376120b5ea3465d1bbc32fb5137afedb1a640a83e62854cd507b13",
+  "ontologyMetadataSha256": "a949ef0ad16b81eb5e1b4bd474665816ff910b590ab832cab053c4a2248a65d7",
+  "sdkTreeSha256": "6561acf29b153c7371abf11a0d5c7b28f5465605615761a064bfacf843eb79cb",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fc1269109be5ff3b8a30cd9b0ec2c655818095593711370046bcb428400d034c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "cfe2ba5788e6e2697a69bcc5108507298ae6063a37e5ef70abe6f8f457dc8696"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "850f49273530e959b0ed3de01231946ecb04e77b0e88628b0945ab111b8eeadd"
+    },
+    {
+      "path": "sdk/ontology/actions/adoptModelSpec.ts",
+      "sha256": "c2d0d843253f6f727b8c798a49daaf60889bafdb9c16aab532413d047ee1d534"
+    },
+    {
+      "path": "sdk/ontology/actions/launchFleetRun.ts",
+      "sha256": "c5e8b6d5b3f97720f8201686e2c73acf5df6489095866810d3a0cf799b1e7273"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCatalogEntry.ts",
+      "sha256": "f6c519a117c5ffdeabfece5bc42d152a5dfed03c4729579d1d061bf1d940c013"
+    },
+    {
+      "path": "sdk/ontology/actions/scoreGenerationIteration.ts",
+      "sha256": "0e6a2b577cbd7c909a0a72f80c31e2d258c29de3522401c0e5740e5b9a9f987d"
+    },
+    {
+      "path": "sdk/ontology/actions/validateXmileConformance.ts",
+      "sha256": "baf71bd5c4c23a7ee0a161c0f7fa26e2c20e63189dd743b9de42efee4fdaf5e3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e10d2876b07881004a25a2125a46ac4723382d57b6fb808ac543583b7c5b406a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a889073f9a730157f551b9eb52e1ba3201fba20194a46841330cd168f19242b8"
+    },
+    {
+      "path": "sdk/ontology/objects/AudioArtifact.ts",
+      "sha256": "0cfe306b2ed89f23bcf70e9f6d372ba4ace3a5fa33965046a79f1a8f1bc24589"
+    },
+    {
+      "path": "sdk/ontology/objects/BgmCatalogEntry.ts",
+      "sha256": "a13b524c54383a50e98c758c7ac998d68c6c3f77cbd0c7da2d7abda21ea30d5e"
+    },
+    {
+      "path": "sdk/ontology/objects/FleetRunRecord.ts",
+      "sha256": "f892175e0b2bac4f153fbe402e24e1fd7f7702f7fa6dd66df21044afd4eb08ad"
+    },
+    {
+      "path": "sdk/ontology/objects/GenerationIteration.ts",
+      "sha256": "4df6687ed792a39270353f2be6f145004d1f13151e1c2b311c7a8accca9502d4"
+    },
+    {
+      "path": "sdk/ontology/objects/MurakumoModelSpec.ts",
+      "sha256": "cbcc3eed5726c75a86b267d1e0ca613045f232dd2b3aff3b2cbb055b4c080df5"
+    },
+    {
+      "path": "sdk/ontology/objects/XmileComposerSpec.ts",
+      "sha256": "a4bf296116f6ea9c87c1335876977ecd93d904e26fd6a3d1316fbf82955da6da"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
