@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-ongakuka-shokunou
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.ongakukashokunou.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-ongakuka-shokunou")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6312)
+    (:md/sha256 "4e5b5b3042e45e546446f798ce1c8dc0f8aeab15bb2b31755fda4def2bbdbfb0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/260629-cljc-ongakuka-bgm-catalog.md")
+    (:md/role :doc)
+    (:md/bytes 1424)
+    (:md/sha256 "6c59c0031ea964f6506e7e38fad2de287804fc3128a6aa2a06bfcde9f555852d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/260809-xmile-world-composer-actor.md")
+    (:md/role :doc)
+    (:md/bytes 3561)
+    (:md/sha256 "5bda01192adc7fc0b58feb7a61b5db4d95cd6fd988125b2b98c8b5374ca00c7f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/b2-annex-runbook.md")
+    (:md/role :doc)
+    (:md/bytes 2673)
+    (:md/sha256 "d2f764f9e24edbfff1bfb752fef08bd37162cab588c8856a6bd06b2b0a10b301"))
+
+)

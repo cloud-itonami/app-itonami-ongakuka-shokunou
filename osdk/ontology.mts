@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-ongakuka-shokunou under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,118 +128,25 @@ export const objBgmCatalogEntry = defineObject({
   apiName: "BgmCatalogEntry",
   displayName: "BGM Catalog Entry",
   pluralDisplayName: "BGM Catalog Entrys",
-  description: "A single track entry in the DOVA-SYNDROME / Incompetech BGM catalog ledger.",
+  description: "A single entry in the DOVA-SYNDROME / Incompetech BGM catalog ledger used for channel selection and mood-based composition.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    trackTitle: str(),
     sourceLibrary: str(),
     genreTag: str(),
+    moodProfile: str(),
     durationSeconds: int(),
     licenseTier: str(),
-    lastReviewedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGenerationIteration = defineObject({
-  apiName: "GenerationIteration",
-  displayName: "Generation Iteration",
-  pluralDisplayName: "Generation Iterations",
-  description: "A single iteration record in the coscientist Generate-Reflect-Evolve loop for AI music generation.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    genreProfile: str(),
-    modelFamily: str(),
-    eloScore: dbl(),
-    fitnessScore: dbl(),
-    iterationTimestamp: ts(),
-    isAdopted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAudioArtifact = defineObject({
-  apiName: "AudioArtifact",
-  displayName: "Audio Artifact",
-  pluralDisplayName: "Audio Artifacts",
-  description: "A generated or catalog audio file artifact (WAV) produced by the music generation pipeline.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    filePath: str(),
-    format: str(),
-    durationSeconds: int(),
-    sampleRateHz: int(),
-    producedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMurakumoModelSpec = defineObject({
-  apiName: "MurakumoModelSpec",
-  displayName: "Murakumo Model Specification",
-  pluralDisplayName: "Murakumo Model Specifications",
-  description: "Specification for a music generation model hosted on the cloud-murakumo platform.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    modelName: str(),
-    modelFamily: str(),
-    isQualityAuthority: bool(),
-    isAdopted: bool(),
-    deploymentTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objXmileComposerSpec = defineObject({
-  apiName: "XmileComposerSpec",
-  displayName: "XMile Composer Specification",
-  pluralDisplayName: "XMile Composer Specifications",
-  description: "An XMile world-composer specification defining cinematic or game music composition parameters.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    specName: str(),
-    composerRole: str(),
-    conformanceLevel: str(),
-    lastValidatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    catalogedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,52 +156,162 @@ export const objFleetRunRecord = defineObject({
   apiName: "FleetRunRecord",
   displayName: "Fleet Run Record",
   pluralDisplayName: "Fleet Run Records",
-  description: "A record of a single fleet run executing the coscientist music generation pipeline across genres.",
+  description: "A record of a single fleet execution run across genre targets using the coscientist generation loop.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    runnerType: str(),
-    genreCount: int(),
+    runTimestamp: ts(),
+    targetGenre: str(),
+    modelBackend: str(),
     totalIterations: int(),
-    startedAt: ts(),
-    completedAt: ts(),
-    isSuccessful: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    status: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCatalogEntryHasAudio = defineLink({
-  apiName: "catalogEntryHasAudio",
+export const objGenerationIteration = defineObject({
+  apiName: "GenerationIteration",
+  displayName: "Generation Iteration",
+  pluralDisplayName: "Generation Iterations",
+  description: "A single iteration within the Generate-Reflect-materialize-Fitness-EloRank-Evolve loop producing scored audio output.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    iterationTimestamp: ts(),
+    fitnessScore: dbl(),
+    eloRank: int(),
+    genreTarget: str(),
+    modelSpecRef: str(),
+    isEvolved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMurakumoModelSpec = defineObject({
+  apiName: "MurakumoModelSpec",
+  displayName: "Murakumo Model Specification",
+  pluralDisplayName: "Murakumo Model Specifications",
+  description: "Specification for a Murakumo music model configuration including quality-authority and generation parameters.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    modelName: str(),
+    qualityAuthority: str(),
+    inputParamPath: str(),
+    generationSteps: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objAudioArtifact = defineObject({
+  apiName: "AudioArtifact",
+  displayName: "Audio Artifact",
+  pluralDisplayName: "Audio Artifacts",
+  description: "A generated audio file artifact produced by the coscientist or ACE-Step generation pipeline.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    artifactPath: str(),
+    format: str(),
+    durationSeconds: int(),
+    sampleRateHz: int(),
+    producedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objXmileComposerSpec = defineObject({
+  apiName: "XmileComposerSpec",
+  displayName: "XMile Composer Specification",
+  pluralDisplayName: "XMile Composer Specifications",
+  description: "Specification for an XMile world-composer actor defining musical structure and conformance rules.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    specPath: str(),
+    conformanceLevel: str(),
+    actorRole: str(),
+    lastValidatedAt: ts(),
+    isValidated: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkFleetRunContainsIteration = defineLink({
+  apiName: "fleetRunContainsIteration",
   one: {
-    object: objBgmCatalogEntry,
+    object: objFleetRunRecord,
     metadata: {
-      apiName: "audioArtifacts",
-      displayName: "audioArtifacts",
-      pluralDisplayName: "audioArtifacts",
+      apiName: "iterations",
+      displayName: "iterations",
+      pluralDisplayName: "iterations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAudioArtifact,
+    object: objGenerationIteration,
     metadata: {
-      apiName: "catalogEntry",
-      displayName: "catalogEntry",
-      pluralDisplayName: "catalogEntry",
+      apiName: "parentFleetRun",
+      displayName: "parentFleetRun",
+      pluralDisplayName: "parentFleetRun",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkGenerationIterationProducedArtifact = defineLink({
-  apiName: "generationIterationProducedArtifact",
+export const linkIterationProducedArtifact = defineLink({
+  apiName: "iterationProducedArtifact",
   one: {
     object: objGenerationIteration,
     metadata: {
@@ -263,152 +324,141 @@ export const linkGenerationIterationProducedArtifact = defineLink({
   toMany: {
     object: objAudioArtifact,
     metadata: {
-      apiName: "generationIteration",
-      displayName: "generationIteration",
-      pluralDisplayName: "generationIteration",
+      apiName: "sourceIteration",
+      displayName: "sourceIteration",
+      pluralDisplayName: "sourceIteration",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkGenerationIterationUsedModel = defineLink({
-  apiName: "generationIterationUsedModel",
+export const linkIterationUsedModelSpec = defineLink({
+  apiName: "iterationUsedModelSpec",
   one: {
     object: objGenerationIteration,
     metadata: {
-      apiName: "usedModels",
-      displayName: "usedModels",
-      pluralDisplayName: "usedModels",
+      apiName: "usedModelSpecs",
+      displayName: "usedModelSpecs",
+      pluralDisplayName: "usedModelSpecs",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMurakumoModelSpec,
     metadata: {
-      apiName: "generationIteration",
-      displayName: "generationIteration",
-      pluralDisplayName: "generationIteration",
+      apiName: "referencingIterations",
+      displayName: "referencingIterations",
+      pluralDisplayName: "referencingIterations",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFleetRunContainsIterations = defineLink({
-  apiName: "fleetRunContainsIterations",
+export const linkCatalogEntryInformedIteration = defineLink({
+  apiName: "catalogEntryInformedIteration",
   one: {
-    object: objFleetRunRecord,
+    object: objBgmCatalogEntry,
     metadata: {
-      apiName: "containedIterations",
-      displayName: "containedIterations",
-      pluralDisplayName: "containedIterations",
+      apiName: "informedIterations",
+      displayName: "informedIterations",
+      pluralDisplayName: "informedIterations",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objGenerationIteration,
     metadata: {
-      apiName: "fleetRun",
-      displayName: "fleetRun",
-      pluralDisplayName: "fleetRun",
+      apiName: "sourceCatalogEntry",
+      displayName: "sourceCatalogEntry",
+      pluralDisplayName: "sourceCatalogEntry",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkXmileSpecConstrainsGeneration = defineLink({
-  apiName: "xmileSpecConstrainsGeneration",
+export const linkModelSpecConstrainedByXmile = defineLink({
+  apiName: "modelSpecConstrainedByXmile",
   one: {
+    object: objMurakumoModelSpec,
+    metadata: {
+      apiName: "constrainingXmileSpecs",
+      displayName: "constrainingXmileSpecs",
+      pluralDisplayName: "constrainingXmileSpecs",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objXmileComposerSpec,
     metadata: {
-      apiName: "constrainedIterations",
-      displayName: "constrainedIterations",
-      pluralDisplayName: "constrainedIterations",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objGenerationIteration,
-    metadata: {
-      apiName: "xmileSpec",
-      displayName: "xmileSpec",
-      pluralDisplayName: "xmileSpec",
+      apiName: "constrainedModelSpecs",
+      displayName: "constrainedModelSpecs",
+      pluralDisplayName: "constrainedModelSpecs",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "ongakukaShokunouToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "ongakukaShokunouGovernedRecords",
+      displayName: "ongakukaShokunouGovernedRecords",
+      pluralDisplayName: "ongakukaShokunouGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBgmCatalogEntry,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "ongakukaShokunouToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "ongakukaShokunouDomainItems",
+      displayName: "ongakukaShokunouDomainItems",
+      pluralDisplayName: "ongakukaShokunouDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBgmCatalogEntry,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterCatalogEntry = defineCreateObjectAction({
   objectType: objBgmCatalogEntry,
   apiName: "register-catalog-entry",
   displayName: "Register Catalog Entry",
-  description: "Register a new BGM track entry into the DOVA-SYNDROME / Incompetech catalog ledger.",
+  description: "Register a new BGM catalog entry from DOVA-SYNDROME or Incompetech source libraries into the governed ledger.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    trackTitle: reqStr(),
     sourceLibrary: reqStr(),
     genreTag: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionScoreGenerationIteration = defineCreateObjectAction({
-  objectType: objGenerationIteration,
-  apiName: "score-generation-iteration",
-  displayName: "Score Generation Iteration",
-  description: "Apply fitness and Elo scoring to a generation iteration based on quality-authority model evaluation.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    genreProfile: reqStr(),
-    modelFamily: reqStr(),
-    eloScore: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAdoptModelSpec = defineCreateObjectAction({
-  objectType: objMurakumoModelSpec,
-  apiName: "adopt-model-spec",
-  displayName: "Adopt Model Specification",
-  description: "Mark a Murakumo model specification as adopted for production use in the generation pipeline.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    modelName: reqStr(),
-    modelFamily: reqStr(),
-    isQualityAuthority: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionValidateXmileConformance = defineCreateObjectAction({
-  objectType: objXmileComposerSpec,
-  apiName: "validate-xmile-conformance",
-  displayName: "Validate XMile Conformance",
-  description: "Run conformance validation of an XMile composer specification against the world-composer schema.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    specName: reqStr(),
-    composerRole: reqStr(),
-    conformanceLevel: reqStr(),
+    moodProfile: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -421,13 +471,70 @@ export const actionLaunchFleetRun = defineCreateObjectAction({
   objectType: objFleetRunRecord,
   apiName: "launch-fleet-run",
   displayName: "Launch Fleet Run",
-  description: "Initiate a new fleet run to execute the coscientist music generation loop across configured genres.",
+  description: "Initiate a new fleet run across genre targets using the coscientist generation loop with specified model backend.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    runnerType: reqStr(),
-    genreCount: reqInt(),
-    totalIterations: reqInt(),
+    runTimestamp: reqTs(),
+    targetGenre: reqStr(),
+    modelBackend: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionScoreGenerationIteration = defineCreateObjectAction({
+  objectType: objGenerationIteration,
+  apiName: "score-generation-iteration",
+  displayName: "Score Generation Iteration",
+  description: "Apply fitness scoring and Elo ranking to a completed generation iteration within the evolve loop.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    iterationTimestamp: reqTs(),
+    fitnessScore: reqDbl(),
+    eloRank: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAdoptModelSpec = defineCreateObjectAction({
+  objectType: objMurakumoModelSpec,
+  apiName: "adopt-model-spec",
+  displayName: "Adopt Model Specification",
+  description: "Register or adopt a new Murakumo model specification with quality-authority and generation parameters.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    modelName: reqStr(),
+    qualityAuthority: reqStr(),
+    inputParamPath: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionValidateXmileConformance = defineCreateObjectAction({
+  objectType: objXmileComposerSpec,
+  apiName: "validate-xmile-conformance",
+  displayName: "Validate XMile Conformance",
+  description: "Run conformance validation against an XMile world-composer specification and update validation status.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    specPath: reqStr(),
+    conformanceLevel: reqStr(),
+    actorRole: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerCatalogEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    catalogedAt: {
+      displayName: 'CatalogedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,26 +65,32 @@ export namespace registerCatalogEntry {
       nullable: false;
       type: 'string';
     };
-    lastReviewedAt: {
-      displayName: 'LastReviewedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     licenseTier: {
       displayName: 'LicenseTier';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sourceLibrary: {
-      displayName: 'SourceLibrary';
+    moodProfile: {
+      displayName: 'MoodProfile';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    trackTitle: {
-      displayName: 'TrackTitle';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceLibrary: {
+      displayName: 'SourceLibrary';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,9 +110,13 @@ export namespace registerCatalogEntry {
   };
 
   /**
-   * Register a new BGM track entry into the DOVA-SYNDROME / Incompetech catalog ledger.
+   * Register a new BGM catalog entry from DOVA-SYNDROME or Incompetech source libraries into the governed ledger.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly catalogedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly durationSeconds?: ActionParam.PrimitiveType<'integer'> | null;
@@ -109,13 +131,15 @@ export namespace registerCatalogEntry {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastReviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly licenseTier?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceLibrary: ActionParam.PrimitiveType<'string'>;
+    readonly moodProfile: ActionParam.PrimitiveType<'string'>;
 
-    readonly trackTitle: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceLibrary: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerCatalogEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new BGM track entry into the DOVA-SYNDROME / Incompetech catalog ledger.
+     * Register a new BGM catalog entry from DOVA-SYNDROME or Incompetech source libraries into the governed ledger.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerCatalogEntry.Params,
@@ -140,12 +164,14 @@ export namespace registerCatalogEntry {
 }
 
 /**
- * Register a new BGM track entry into the DOVA-SYNDROME / Incompetech catalog ledger.
+ * Register a new BGM catalog entry from DOVA-SYNDROME or Incompetech source libraries into the governed ledger.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [catalogedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} [durationSeconds]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -153,17 +179,18 @@ export namespace registerCatalogEntry {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} genreTag
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewedAt]
  * @param {ActionParam.PrimitiveType<"string">} [licenseTier]
+ * @param {ActionParam.PrimitiveType<"string">} moodProfile
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourceLibrary
- * @param {ActionParam.PrimitiveType<"string">} trackTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerCatalogEntry extends ActionDefinition<registerCatalogEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerCatalogEntry';
-    description: 'Register a new BGM track entry into the DOVA-SYNDROME / Incompetech catalog ledger.';
+    description: 'Register a new BGM catalog entry from DOVA-SYNDROME or Incompetech source libraries into the governed ledger.';
     displayName: 'Register Catalog Entry';
     modifiedEntities: {
       BgmCatalogEntry: {

@@ -1,7 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AudioArtifact } from './AudioArtifact.js';
+import type { GenerationIteration } from './GenerationIteration.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +19,8 @@ import type {
 
 export namespace BgmCatalogEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'catalogedAt'
     | 'createdAt'
     | 'durationSeconds'
     | 'egressPermitted'
@@ -24,18 +28,33 @@ export namespace BgmCatalogEntry {
     | 'executionMode'
     | 'genreTag'
     | 'governanceStatus'
-    | 'lastReviewedAt'
     | 'licenseTier'
+    | 'moodProfile'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceLibrary'
-    | 'trackTitle'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly audioArtifacts: AudioArtifact.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly informedIterations: GenerationIteration.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogedAt'
+     */
+    readonly catalogedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +100,33 @@ export namespace BgmCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'LastReviewedAt'
-     */
-    readonly lastReviewedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LicenseTier'
      */
     readonly licenseTier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceLibrary'
+     *   display name: 'MoodProfile'
      */
-    readonly sourceLibrary: $PropType['string'] | undefined;
+    readonly moodProfile: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrackTitle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly trackTitle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceLibrary'
+     */
+    readonly sourceLibrary: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +169,7 @@ export interface BgmCatalogEntry extends $ObjectTypeDefinition {
     strictProps: BgmCatalogEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BgmCatalogEntry';
-    description: 'A single track entry in the DOVA-SYNDROME / Incompetech BGM catalog ledger.';
+    description: 'A single entry in the DOVA-SYNDROME / Incompetech BGM catalog ledger used for channel selection and mood-based composition.';
     displayName: 'BGM Catalog Entry';
     icon: {
       type: 'blueprint';
@@ -153,18 +178,32 @@ export interface BgmCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      audioArtifacts: $ObjectMetadata.Link<AudioArtifact, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      informedIterations: $ObjectMetadata.Link<GenerationIteration, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogedAt'
+       */
+      catalogedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +249,33 @@ export interface BgmCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastReviewedAt'
-       */
-      lastReviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LicenseTier'
        */
       licenseTier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceLibrary'
+       *   display name: 'MoodProfile'
        */
-      sourceLibrary: $PropertyDef<'string', 'nullable', 'single'>;
+      moodProfile: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrackTitle'
+       *   display name: 'OntologyVerificationState'
        */
-      trackTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceLibrary'
+       */
+      sourceLibrary: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

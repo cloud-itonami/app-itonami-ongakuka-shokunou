@@ -1,10 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { FleetRunRecord } from './FleetRunRecord.js';
 import type { AudioArtifact } from './AudioArtifact.js';
 import type { MurakumoModelSpec } from './MurakumoModelSpec.js';
-import type { FleetRunRecord } from './FleetRunRecord.js';
-import type { XmileComposerSpec } from './XmileComposerSpec.js';
+import type { BgmCatalogEntry } from './BgmCatalogEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,28 +20,37 @@ import type {
 
 export namespace GenerationIteration {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'eloScore'
+    | 'eloRank'
     | 'entityId'
     | 'executionMode'
     | 'fitnessScore'
-    | 'genreProfile'
+    | 'genreTarget'
     | 'governanceStatus'
-    | 'isAdopted'
+    | 'isEvolved'
     | 'iterationTimestamp'
-    | 'modelFamily'
+    | 'modelSpecRef'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fleetRun: $SingleLinkAccessor<FleetRunRecord>;
+    readonly parentFleetRun: $SingleLinkAccessor<FleetRunRecord>;
     readonly producedArtifacts: AudioArtifact.ObjectSet;
-    readonly usedModels: MurakumoModelSpec.ObjectSet;
-    readonly xmileSpec: $SingleLinkAccessor<XmileComposerSpec>;
+    readonly sourceCatalogEntry: $SingleLinkAccessor<BgmCatalogEntry>;
+    readonly usedModelSpecs: MurakumoModelSpec.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +66,9 @@ export namespace GenerationIteration {
     /**
      *   property status: active
      *
-     *   display name: 'EloScore'
+     *   display name: 'EloRank'
      */
-    readonly eloScore: $PropType['double'] | undefined;
+    readonly eloRank: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +90,9 @@ export namespace GenerationIteration {
     /**
      *   property status: active
      *
-     *   display name: 'GenreProfile'
+     *   display name: 'GenreTarget'
      */
-    readonly genreProfile: $PropType['string'] | undefined;
+    readonly genreTarget: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,9 +102,9 @@ export namespace GenerationIteration {
     /**
      *   property status: active
      *
-     *   display name: 'IsAdopted'
+     *   display name: 'IsEvolved'
      */
-    readonly isAdopted: $PropType['boolean'] | undefined;
+    readonly isEvolved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -105,9 +114,21 @@ export namespace GenerationIteration {
     /**
      *   property status: active
      *
-     *   display name: 'ModelFamily'
+     *   display name: 'ModelSpecRef'
      */
-    readonly modelFamily: $PropType['string'] | undefined;
+    readonly modelSpecRef: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,7 +171,7 @@ export interface GenerationIteration extends $ObjectTypeDefinition {
     strictProps: GenerationIteration.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GenerationIteration';
-    description: 'A single iteration record in the coscientist Generate-Reflect-Evolve loop for AI music generation.';
+    description: 'A single iteration within the Generate-Reflect-materialize-Fitness-EloRank-Evolve loop producing scored audio output.';
     displayName: 'Generation Iteration';
     icon: {
       type: 'blueprint';
@@ -159,21 +180,27 @@ export interface GenerationIteration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fleetRun: $ObjectMetadata.Link<FleetRunRecord, false>;
+      parentFleetRun: $ObjectMetadata.Link<FleetRunRecord, false>;
       producedArtifacts: $ObjectMetadata.Link<AudioArtifact, true>;
-      usedModels: $ObjectMetadata.Link<MurakumoModelSpec, true>;
-      xmileSpec: $ObjectMetadata.Link<XmileComposerSpec, false>;
+      sourceCatalogEntry: $ObjectMetadata.Link<BgmCatalogEntry, false>;
+      usedModelSpecs: $ObjectMetadata.Link<MurakumoModelSpec, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +216,9 @@ export interface GenerationIteration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EloScore'
+       *   display name: 'EloRank'
        */
-      eloScore: $PropertyDef<'double', 'nullable', 'single'>;
+      eloRank: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,9 +240,9 @@ export interface GenerationIteration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GenreProfile'
+       *   display name: 'GenreTarget'
        */
-      genreProfile: $PropertyDef<'string', 'nullable', 'single'>;
+      genreTarget: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +252,9 @@ export interface GenerationIteration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAdopted'
+       *   display name: 'IsEvolved'
        */
-      isAdopted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEvolved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,9 +264,21 @@ export interface GenerationIteration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ModelFamily'
+       *   display name: 'ModelSpecRef'
        */
-      modelFamily: $PropertyDef<'string', 'nullable', 'single'>;
+      modelSpecRef: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

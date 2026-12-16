@@ -2,7 +2,7 @@
   "actionTypes": {
     "adopt-model-spec": {
       "apiName": "adopt-model-spec",
-      "description": "Mark a Murakumo model specification as adopted for production use in the generation pipeline.",
+      "description": "Register or adopt a new Murakumo model specification with quality-authority and generation parameters.",
       "displayName": "Adopt Model Specification",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -18,15 +27,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "deploymentTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DeploymentTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -74,6 +74,15 @@
             }
           }
         },
+        "generationSteps": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "GenerationSteps",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -109,30 +118,12 @@
             }
           }
         },
-        "isAdopted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAdopted",
-          "required": false,
-          "typeClasses": []
-        },
-        "isQualityAuthority": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsQualityAuthority",
-          "required": true,
-          "typeClasses": []
-        },
-        "modelFamily": {
+        "inputParamPath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ModelFamily",
+          "displayName": "InputParamPath",
           "required": true,
           "typeClasses": []
         },
@@ -143,6 +134,33 @@
           "description": "",
           "displayName": "ModelName",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "qualityAuthority": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QualityAuthority",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "launch-fleet-run": {
       "apiName": "launch-fleet-run",
-      "description": "Initiate a new fleet run to execute the coscientist music generation loop across configured genres.",
+      "description": "Initiate a new fleet run across genre targets using the coscientist generation loop with specified model backend.",
       "displayName": "Launch Fleet Run",
       "operations": [
         {
@@ -178,12 +196,12 @@
         }
       ],
       "parameters": {
-        "completedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompletedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -241,15 +259,6 @@
             }
           }
         },
-        "genreCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "GenreCount",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -285,31 +294,58 @@
             }
           }
         },
-        "isSuccessful": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSuccessful",
-          "required": false,
-          "typeClasses": []
-        },
-        "runnerType": {
+        "modelBackend": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunnerType",
+          "displayName": "ModelBackend",
           "required": true,
           "typeClasses": []
         },
-        "startedAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "RunTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
           "required": false,
+          "typeClasses": []
+        },
+        "targetGenre": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetGenre",
+          "required": true,
           "typeClasses": []
         },
         "totalIterations": {
@@ -318,7 +354,7 @@
           },
           "description": "",
           "displayName": "TotalIterations",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -345,7 +381,7 @@
     },
     "register-catalog-entry": {
       "apiName": "register-catalog-entry",
-      "description": "Register a new BGM track entry into the DOVA-SYNDROME / Incompetech catalog ledger.",
+      "description": "Register a new BGM catalog entry from DOVA-SYNDROME or Incompetech source libraries into the governed ledger.",
       "displayName": "Register Catalog Entry",
       "operations": [
         {
@@ -354,6 +390,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "catalogedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CatalogedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -461,15 +515,6 @@
             }
           }
         },
-        "lastReviewedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastReviewedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "licenseTier": {
           "dataType": {
             "type": "string"
@@ -479,21 +524,39 @@
           "required": false,
           "typeClasses": []
         },
+        "moodProfile": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MoodProfile",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "sourceLibrary": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "SourceLibrary",
-          "required": true,
-          "typeClasses": []
-        },
-        "trackTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TrackTitle",
           "required": true,
           "typeClasses": []
         },
@@ -521,7 +584,7 @@
     },
     "score-generation-iteration": {
       "apiName": "score-generation-iteration",
-      "description": "Apply fitness and Elo scoring to a generation iteration based on quality-authority model evaluation.",
+      "description": "Apply fitness scoring and Elo ranking to a completed generation iteration within the evolve loop.",
       "displayName": "Score Generation Iteration",
       "operations": [
         {
@@ -530,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -548,12 +620,12 @@
           "required": true,
           "typeClasses": []
         },
-        "eloScore": {
+        "eloRank": {
           "dataType": {
-            "type": "double"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "EloScore",
+          "displayName": "EloRank",
           "required": true,
           "typeClasses": []
         },
@@ -599,16 +671,16 @@
           },
           "description": "",
           "displayName": "FitnessScore",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "genreProfile": {
+        "genreTarget": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GenreProfile",
-          "required": true,
+          "displayName": "GenreTarget",
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -646,12 +718,12 @@
             }
           }
         },
-        "isAdopted": {
+        "isEvolved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAdopted",
+          "displayName": "IsEvolved",
           "required": false,
           "typeClasses": []
         },
@@ -661,16 +733,34 @@
           },
           "description": "",
           "displayName": "IterationTimestamp",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "modelFamily": {
+        "modelSpecRef": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ModelFamily",
-          "required": true,
+          "displayName": "ModelSpecRef",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -697,7 +787,7 @@
     },
     "validate-xmile-conformance": {
       "apiName": "validate-xmile-conformance",
-      "description": "Run conformance validation of an XMile composer specification against the world-composer schema.",
+      "description": "Run conformance validation against an XMile world-composer specification and update validation status.",
       "displayName": "Validate XMile Conformance",
       "operations": [
         {
@@ -706,13 +796,22 @@
         }
       ],
       "parameters": {
-        "composerRole": {
+        "actorRole": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ComposerRole",
+          "displayName": "ActorRole",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "conformanceLevel": {
@@ -813,6 +912,15 @@
             }
           }
         },
+        "isValidated": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsValidated",
+          "required": false,
+          "typeClasses": []
+        },
         "lastValidatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -822,12 +930,30 @@
           "required": false,
           "typeClasses": []
         },
-        "specName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SpecName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "specPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpecPath",
           "required": true,
           "typeClasses": []
         },
@@ -856,117 +982,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-ongakuka-shokunou under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AudioArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -975,20 +1093,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "catalogEntry",
+          "apiName": "sourceIteration",
           "cardinality": "ONE",
-          "displayName": "catalogEntry",
+          "displayName": "sourceIteration",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BgmCatalogEntry.catalog-entry-has-audio.AudioArtifact",
-          "objectTypeApiName": "BgmCatalogEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "generationIteration",
-          "cardinality": "ONE",
-          "displayName": "generationIteration",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GenerationIteration.generation-iteration-produced-artifact.AudioArtifact",
+          "linkTypeRid": "ri.GenerationIteration.iteration-produced-artifact.AudioArtifact",
           "objectTypeApiName": "GenerationIteration",
           "status": "ACTIVE"
         }
@@ -997,7 +1106,7 @@
         "aliases": [],
         "apiName": "AudioArtifact",
         "datasources": [],
-        "description": "A generated or catalog audio file artifact (WAV) produced by the music generation pipeline.",
+        "description": "A generated audio file artifact produced by the coscientist or ACE-Step generation pipeline.",
         "displayName": "Audio Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1007,6 +1116,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "artifactPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactPath",
+            "rid": "ri.AudioArtifact.artifactPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AudioArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1067,18 +1200,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filePath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FilePath",
-            "rid": "ri.AudioArtifact.filePath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "format": {
             "dataType": {
               "type": "string"
@@ -1103,12 +1224,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AudioArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "producedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "ProducedAt",
             "rid": "ri.AudioArtifact.producedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AudioArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1161,7 +1306,7 @@
     "BgmCatalogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1170,11 +1315,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "audioArtifacts",
+          "apiName": "informedIterations",
           "cardinality": "MANY",
-          "displayName": "audioArtifacts",
-          "linkTypeRid": "ri.BgmCatalogEntry.catalog-entry-has-audio.AudioArtifact",
-          "objectTypeApiName": "AudioArtifact",
+          "displayName": "informedIterations",
+          "linkTypeRid": "ri.BgmCatalogEntry.catalog-entry-informed-iteration.GenerationIteration",
+          "objectTypeApiName": "GenerationIteration",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ongakuka-shokunou-to-repository-anchor.BgmCatalogEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ongakuka-shokunou-to-canonical-parent.BgmCatalogEntry",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1182,7 +1345,7 @@
         "aliases": [],
         "apiName": "BgmCatalogEntry",
         "datasources": [],
-        "description": "A single track entry in the DOVA-SYNDROME / Incompetech BGM catalog ledger.",
+        "description": "A single entry in the DOVA-SYNDROME / Incompetech BGM catalog ledger used for channel selection and mood-based composition.",
         "displayName": "BGM Catalog Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1192,6 +1355,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BgmCatalogEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CatalogedAt",
+            "rid": "ri.BgmCatalogEntry.catalogedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1276,18 +1463,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastReviewedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastReviewedAt",
-            "rid": "ri.BgmCatalogEntry.lastReviewedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "licenseTier": {
             "dataType": {
               "type": "string"
@@ -1300,24 +1475,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceLibrary": {
+          "moodProfile": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceLibrary",
-            "rid": "ri.BgmCatalogEntry.sourceLibrary",
+            "displayName": "MoodProfile",
+            "rid": "ri.BgmCatalogEntry.moodProfile",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "trackTitle": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TrackTitle",
-            "rid": "ri.BgmCatalogEntry.trackTitle",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BgmCatalogEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BgmCatalogEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceLibrary": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceLibrary",
+            "rid": "ri.BgmCatalogEntry.sourceLibrary",
             "status": {
               "type": "active"
             },
@@ -1358,7 +1557,7 @@
     "FleetRunRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1367,10 +1566,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "containedIterations",
+          "apiName": "iterations",
           "cardinality": "MANY",
-          "displayName": "containedIterations",
-          "linkTypeRid": "ri.FleetRunRecord.fleet-run-contains-iterations.GenerationIteration",
+          "displayName": "iterations",
+          "linkTypeRid": "ri.FleetRunRecord.fleet-run-contains-iteration.GenerationIteration",
           "objectTypeApiName": "GenerationIteration",
           "status": "ACTIVE"
         }
@@ -1379,7 +1578,7 @@
         "aliases": [],
         "apiName": "FleetRunRecord",
         "datasources": [],
-        "description": "A record of a single fleet run executing the coscientist music generation pipeline across genres.",
+        "description": "A record of a single fleet execution run across genre targets using the coscientist generation loop.",
         "displayName": "Fleet Run Record",
         "icon": {
           "color": "#2D72D2",
@@ -1389,12 +1588,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "completedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompletedAt",
-            "rid": "ri.FleetRunRecord.completedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FleetRunRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1449,18 +1648,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "genreCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "GenreCount",
-            "rid": "ri.FleetRunRecord.genreCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1473,36 +1660,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSuccessful": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsSuccessful",
-            "rid": "ri.FleetRunRecord.isSuccessful",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "runnerType": {
+          "modelBackend": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunnerType",
-            "rid": "ri.FleetRunRecord.runnerType",
+            "displayName": "ModelBackend",
+            "rid": "ri.FleetRunRecord.modelBackend",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FleetRunRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FleetRunRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.FleetRunRecord.startedAt",
+            "displayName": "RunTimestamp",
+            "rid": "ri.FleetRunRecord.runTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.FleetRunRecord.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetGenre": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetGenre",
+            "rid": "ri.FleetRunRecord.targetGenre",
             "status": {
               "type": "active"
             },
@@ -1555,7 +1778,7 @@
     "GenerationIteration": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1564,37 +1787,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedArtifacts",
-          "cardinality": "MANY",
-          "displayName": "producedArtifacts",
-          "linkTypeRid": "ri.GenerationIteration.generation-iteration-produced-artifact.AudioArtifact",
-          "objectTypeApiName": "AudioArtifact",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "usedModels",
-          "cardinality": "MANY",
-          "displayName": "usedModels",
-          "linkTypeRid": "ri.GenerationIteration.generation-iteration-used-model.MurakumoModelSpec",
-          "objectTypeApiName": "MurakumoModelSpec",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "fleetRun",
+          "apiName": "parentFleetRun",
           "cardinality": "ONE",
-          "displayName": "fleetRun",
+          "displayName": "parentFleetRun",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FleetRunRecord.fleet-run-contains-iterations.GenerationIteration",
+          "linkTypeRid": "ri.FleetRunRecord.fleet-run-contains-iteration.GenerationIteration",
           "objectTypeApiName": "FleetRunRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "xmileSpec",
+          "apiName": "producedArtifacts",
+          "cardinality": "MANY",
+          "displayName": "producedArtifacts",
+          "linkTypeRid": "ri.GenerationIteration.iteration-produced-artifact.AudioArtifact",
+          "objectTypeApiName": "AudioArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "usedModelSpecs",
+          "cardinality": "MANY",
+          "displayName": "usedModelSpecs",
+          "linkTypeRid": "ri.GenerationIteration.iteration-used-model-spec.MurakumoModelSpec",
+          "objectTypeApiName": "MurakumoModelSpec",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceCatalogEntry",
           "cardinality": "ONE",
-          "displayName": "xmileSpec",
+          "displayName": "sourceCatalogEntry",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.XmileComposerSpec.xmile-spec-constrains-generation.GenerationIteration",
-          "objectTypeApiName": "XmileComposerSpec",
+          "linkTypeRid": "ri.BgmCatalogEntry.catalog-entry-informed-iteration.GenerationIteration",
+          "objectTypeApiName": "BgmCatalogEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1602,7 +1825,7 @@
         "aliases": [],
         "apiName": "GenerationIteration",
         "datasources": [],
-        "description": "A single iteration record in the coscientist Generate-Reflect-Evolve loop for AI music generation.",
+        "description": "A single iteration within the Generate-Reflect-materialize-Fitness-EloRank-Evolve loop producing scored audio output.",
         "displayName": "Generation Iteration",
         "icon": {
           "color": "#2D72D2",
@@ -1612,6 +1835,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GenerationIteration.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1636,12 +1871,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eloScore": {
+          "eloRank": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "EloScore",
-            "rid": "ri.GenerationIteration.eloScore",
+            "displayName": "EloRank",
+            "rid": "ri.GenerationIteration.eloRank",
             "status": {
               "type": "active"
             },
@@ -1684,12 +1919,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "genreProfile": {
+          "genreTarget": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GenreProfile",
-            "rid": "ri.GenerationIteration.genreProfile",
+            "displayName": "GenreTarget",
+            "rid": "ri.GenerationIteration.genreTarget",
             "status": {
               "type": "active"
             },
@@ -1708,12 +1943,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAdopted": {
+          "isEvolved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAdopted",
-            "rid": "ri.GenerationIteration.isAdopted",
+            "displayName": "IsEvolved",
+            "rid": "ri.GenerationIteration.isEvolved",
             "status": {
               "type": "active"
             },
@@ -1732,12 +1967,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "modelFamily": {
+          "modelSpecRef": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ModelFamily",
-            "rid": "ri.GenerationIteration.modelFamily",
+            "displayName": "ModelSpecRef",
+            "rid": "ri.GenerationIteration.modelSpecRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GenerationIteration.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GenerationIteration.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1778,7 +2037,7 @@
     "MurakumoModelSpec": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1787,12 +2046,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "generationIteration",
+          "apiName": "referencingIterations",
           "cardinality": "ONE",
-          "displayName": "generationIteration",
+          "displayName": "referencingIterations",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GenerationIteration.generation-iteration-used-model.MurakumoModelSpec",
+          "linkTypeRid": "ri.GenerationIteration.iteration-used-model-spec.MurakumoModelSpec",
           "objectTypeApiName": "GenerationIteration",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "constrainingXmileSpecs",
+          "cardinality": "MANY",
+          "displayName": "constrainingXmileSpecs",
+          "linkTypeRid": "ri.MurakumoModelSpec.model-spec-constrained-by-xmile.XmileComposerSpec",
+          "objectTypeApiName": "XmileComposerSpec",
           "status": "ACTIVE"
         }
       ],
@@ -1800,7 +2067,7 @@
         "aliases": [],
         "apiName": "MurakumoModelSpec",
         "datasources": [],
-        "description": "Specification for a music generation model hosted on the cloud-murakumo platform.",
+        "description": "Specification for a Murakumo music model configuration including quality-authority and generation parameters.",
         "displayName": "Murakumo Model Specification",
         "icon": {
           "color": "#2D72D2",
@@ -1810,24 +2077,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.MurakumoModelSpec.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MurakumoModelSpec.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deploymentTimestamp": {
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DeploymentTimestamp",
-            "rid": "ri.MurakumoModelSpec.deploymentTimestamp",
+            "displayName": "CreatedAt",
+            "rid": "ri.MurakumoModelSpec.createdAt",
             "status": {
               "type": "active"
             },
@@ -1870,6 +2137,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "generationSteps": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "GenerationSteps",
+            "rid": "ri.MurakumoModelSpec.generationSteps",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1882,36 +2161,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAdopted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsAdopted",
-            "rid": "ri.MurakumoModelSpec.isAdopted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isQualityAuthority": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsQualityAuthority",
-            "rid": "ri.MurakumoModelSpec.isQualityAuthority",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "modelFamily": {
+          "inputParamPath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ModelFamily",
-            "rid": "ri.MurakumoModelSpec.modelFamily",
+            "displayName": "InputParamPath",
+            "rid": "ri.MurakumoModelSpec.inputParamPath",
             "status": {
               "type": "active"
             },
@@ -1924,6 +2179,42 @@
             },
             "displayName": "ModelName",
             "rid": "ri.MurakumoModelSpec.modelName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MurakumoModelSpec.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "qualityAuthority": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "QualityAuthority",
+            "rid": "ri.MurakumoModelSpec.qualityAuthority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MurakumoModelSpec.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1964,7 +2255,7 @@
     "XmileComposerSpec": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1973,11 +2264,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "constrainedIterations",
-          "cardinality": "MANY",
-          "displayName": "constrainedIterations",
-          "linkTypeRid": "ri.XmileComposerSpec.xmile-spec-constrains-generation.GenerationIteration",
-          "objectTypeApiName": "GenerationIteration",
+          "apiName": "constrainedModelSpecs",
+          "cardinality": "ONE",
+          "displayName": "constrainedModelSpecs",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MurakumoModelSpec.model-spec-constrained-by-xmile.XmileComposerSpec",
+          "objectTypeApiName": "MurakumoModelSpec",
           "status": "ACTIVE"
         }
       ],
@@ -1985,7 +2277,7 @@
         "aliases": [],
         "apiName": "XmileComposerSpec",
         "datasources": [],
-        "description": "An XMile world-composer specification defining cinematic or game music composition parameters.",
+        "description": "Specification for an XMile world-composer actor defining musical structure and conformance rules.",
         "displayName": "XMile Composer Specification",
         "icon": {
           "color": "#2D72D2",
@@ -1995,12 +2287,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "composerRole": {
+          "actorRole": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComposerRole",
-            "rid": "ri.XmileComposerSpec.composerRole",
+            "displayName": "ActorRole",
+            "rid": "ri.XmileComposerSpec.actorRole",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.XmileComposerSpec.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2079,6 +2383,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isValidated": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsValidated",
+            "rid": "ri.XmileComposerSpec.isValidated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "lastValidatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -2091,12 +2407,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "specName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SpecName",
-            "rid": "ri.XmileComposerSpec.specName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.XmileComposerSpec.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.XmileComposerSpec.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "specPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SpecPath",
+            "rid": "ri.XmileComposerSpec.specPath",
             "status": {
               "type": "active"
             },
@@ -2133,54 +2473,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "ongakukaShokunouGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "ongakukaShokunouGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ongakuka-shokunou-to-repository-anchor.BgmCatalogEntry",
+          "objectTypeApiName": "BgmCatalogEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "ongakukaShokunouDomainItems",
+          "cardinality": "MANY",
+          "displayName": "ongakukaShokunouDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ongakuka-shokunou-to-canonical-parent.BgmCatalogEntry",
+          "objectTypeApiName": "BgmCatalogEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOngakukaShokunou",
-    "description": "Ontology for AI-driven music generation pipelines, BGM catalog management, and the Generate-Reflect-Evolve loop used by the ongakuka (musician) craft domain.",
-    "displayName": "Ongakuka Shokunou (Musician Craft) Ontology",
+    "description": "Governed ontology for the AI music generation pipeline covering BGM catalog management, fleet-based generation iterations, model specifications, and audio artifact lifecycle.",
+    "displayName": "Ongakuka Shokunou Music Generation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ongakuka-shokunou-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

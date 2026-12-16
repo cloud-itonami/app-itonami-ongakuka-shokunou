@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-ongakuka-shokunou")
   (:iri-base "https://itonami.cloud/ns/ongakuka-shokunou#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :ongakuka-shokunou/BgmCatalogEntry
     (:extends [:kotoba/Resource])
-    (:implements [:ongakuka-shokunou/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :ongakuka-shokunou/entityId)
-    (:required [:ongakuka-shokunou/entityId :ongakuka-shokunou/trackTitle :ongakuka-shokunou/sourceLibrary :ongakuka-shokunou/genreTag :ongakuka-shokunou/durationSeconds :ongakuka-shokunou/licenseTier :ongakuka-shokunou/lastReviewedAt])
-    (:invariant "A BgmCatalogEntry must have a non-empty sourceLibrary and a licenseTier that is one of the recognized tiers.")
-    (:meaning "governed-artifact"))
-
-  (class :ongakuka-shokunou/GenerationIteration
-    (:extends [:kotoba/Resource])
-    (:implements [:ongakuka-shokunou/DomainGovernedArtifact])
-    (:primary-key :ongakuka-shokunou/entityId)
-    (:required [:ongakuka-shokunou/entityId :ongakuka-shokunou/genreProfile :ongakuka-shokunou/modelFamily :ongakuka-shokunou/eloScore :ongakuka-shokunou/fitnessScore :ongakuka-shokunou/iterationTimestamp :ongakuka-shokunou/isAdopted])
-    (:invariant "A GenerationIteration cannot be marked isAdopted unless its fitnessScore exceeds the quality-authority model's threshold.")
-    (:meaning "policy-gate"))
-
-  (class :ongakuka-shokunou/AudioArtifact
-    (:extends [:kotoba/Resource])
-    (:implements [:ongakuka-shokunou/DomainGovernedArtifact])
-    (:primary-key :ongakuka-shokunou/entityId)
-    (:required [:ongakuka-shokunou/entityId :ongakuka-shokunou/filePath :ongakuka-shokunou/format :ongakuka-shokunou/durationSeconds :ongakuka-shokunou/sampleRateHz :ongakuka-shokunou/producedAt])
-    (:invariant "A MurakumoModelSpec with isQualityAuthority=true must also have isAdopted=true; experimental models must have isAdopted=false.")
-    (:meaning "adoption-policy"))
-
-  (class :ongakuka-shokunou/MurakumoModelSpec
-    (:extends [:kotoba/Resource])
-    (:implements [:ongakuka-shokunou/DomainGovernedArtifact])
-    (:primary-key :ongakuka-shokunou/entityId)
-    (:required [:ongakuka-shokunou/entityId :ongakuka-shokunou/modelName :ongakuka-shokunou/modelFamily :ongakuka-shokunou/isQualityAuthority :ongakuka-shokunou/isAdopted :ongakuka-shokunou/deploymentTimestamp])
-    (:invariant "A FleetRunRecord with isSuccessful=true must have completedAt set and totalIterations greater than zero.")
-    (:meaning "completeness-invariant"))
-
-  (class :ongakuka-shokunou/XmileComposerSpec
-    (:extends [:kotoba/Resource])
-    (:implements [:ongakuka-shokunou/DomainGovernedArtifact])
-    (:primary-key :ongakuka-shokunou/entityId)
-    (:required [:ongakuka-shokunou/entityId :ongakuka-shokunou/specName :ongakuka-shokunou/composerRole :ongakuka-shokunou/conformanceLevel :ongakuka-shokunou/lastValidatedAt])
-    (:invariant "An XmileComposerSpec must have a conformanceLevel of 'pass' or 'warn' before constraining any GenerationIteration.")
-    (:meaning "conformance-binding"))
+    (:required [:ongakuka-shokunou/entityId :ongakuka-shokunou/sourceLibrary :ongakuka-shokunou/genreTag :ongakuka-shokunou/moodProfile :ongakuka-shokunou/durationSeconds :ongakuka-shokunou/licenseTier :ongakuka-shokunou/catalogedAt])
+    (:invariant "A FleetRunRecord must have egressPermitted set according to Green-Cross ADR-2608130100 before any iteration is dispatched.")
+    (:meaning "Governs the lifecycle and egress posture of fleet execution runs"))
 
   (class :ongakuka-shokunou/FleetRunRecord
     (:extends [:kotoba/Resource])
-    (:implements [:ongakuka-shokunou/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :ongakuka-shokunou/entityId)
-    (:required [:ongakuka-shokunou/entityId :ongakuka-shokunou/runnerType :ongakuka-shokunou/genreCount :ongakuka-shokunou/totalIterations :ongakuka-shokunou/startedAt :ongakuka-shokunou/completedAt :ongakuka-shokunou/isSuccessful])
+    (:required [:ongakuka-shokunou/entityId :ongakuka-shokunou/runTimestamp :ongakuka-shokunou/targetGenre :ongakuka-shokunou/modelBackend :ongakuka-shokunou/totalIterations :ongakuka-shokunou/status])
+    (:invariant "Every GenerationIteration must have a fitnessScore and eloRank assigned before being eligible for evolution selection.")
+    (:meaning "Ensures fitness and Elo scoring consistency across generation iterations"))
+
+  (class :ongakuka-shokunou/GenerationIteration
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ongakuka-shokunou/entityId)
+    (:required [:ongakuka-shokunou/entityId :ongakuka-shokunou/iterationTimestamp :ongakuka-shokunou/fitnessScore :ongakuka-shokunou/eloRank :ongakuka-shokunou/genreTarget :ongakuka-shokunou/modelSpecRef :ongakuka-shokunou/isEvolved])
+    (:invariant "A MurakumoModelSpec cannot be referenced by a GenerationIteration unless its constraining XmileComposerSpec has isValidated set to true.")
+    (:meaning "Binds Murakumo model specifications to XMile composer conformance rules"))
+
+  (class :ongakuka-shokunou/MurakumoModelSpec
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ongakuka-shokunou/entityId)
+    (:required [:ongakuka-shokunou/entityId :ongakuka-shokunou/modelName :ongakuka-shokunou/qualityAuthority :ongakuka-shokunou/inputParamPath :ongakuka-shokunou/generationSteps])
+    (:invariant "An AudioArtifact must carry a validationDigest that matches the digest computed at the time of its source GenerationIteration's scoring.")
+    (:meaning "Enforces digest-based validation binding for audio artifacts"))
+
+  (class :ongakuka-shokunou/AudioArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ongakuka-shokunou/entityId)
+    (:required [:ongakuka-shokunou/entityId :ongakuka-shokunou/artifactPath :ongakuka-shokunou/format :ongakuka-shokunou/durationSeconds :ongakuka-shokunou/sampleRateHz :ongakuka-shokunou/producedAt])
+    (:invariant "A BgmCatalogEntry must have a non-empty sourceLibrary and licenseTier before it can be linked as informing a GenerationIteration.")
+    (:meaning "Tracks provenance of catalog entries that inform generation parameters"))
+
+  (class :ongakuka-shokunou/XmileComposerSpec
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ongakuka-shokunou/entityId)
+    (:required [:ongakuka-shokunou/entityId :ongakuka-shokunou/specPath :ongakuka-shokunou/conformanceLevel :ongakuka-shokunou/actorRole :ongakuka-shokunou/lastValidatedAt :ongakuka-shokunou/isValidated])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A record of a single fleet run executing the coscientist music generation pipeline across genres."))
+    (:meaning "Specification for an XMile world-composer actor defining musical structure and conformance rules."))
 
-  (relation :ongakuka-shokunou/catalogEntryHasAudio
-    (:from :ongakuka-shokunou/BgmCatalogEntry)
-    (:to :ongakuka-shokunou/AudioArtifact)
-    (:foreign-key :ongakuka-shokunou/entityId))
-
-  (relation :ongakuka-shokunou/generationIterationProducedArtifact
-    (:from :ongakuka-shokunou/GenerationIteration)
-    (:to :ongakuka-shokunou/AudioArtifact)
-    (:foreign-key :ongakuka-shokunou/entityId))
-
-  (relation :ongakuka-shokunou/generationIterationUsedModel
-    (:from :ongakuka-shokunou/GenerationIteration)
-    (:to :ongakuka-shokunou/MurakumoModelSpec)
-    (:foreign-key :ongakuka-shokunou/entityId))
-
-  (relation :ongakuka-shokunou/fleetRunContainsIterations
+  (relation :ongakuka-shokunou/fleetRunContainsIteration
     (:from :ongakuka-shokunou/FleetRunRecord)
     (:to :ongakuka-shokunou/GenerationIteration)
     (:foreign-key :ongakuka-shokunou/entityId))
 
-  (relation :ongakuka-shokunou/xmileSpecConstrainsGeneration
-    (:from :ongakuka-shokunou/XmileComposerSpec)
+  (relation :ongakuka-shokunou/iterationProducedArtifact
+    (:from :ongakuka-shokunou/GenerationIteration)
+    (:to :ongakuka-shokunou/AudioArtifact)
+    (:foreign-key :ongakuka-shokunou/entityId))
+
+  (relation :ongakuka-shokunou/iterationUsedModelSpec
+    (:from :ongakuka-shokunou/GenerationIteration)
+    (:to :ongakuka-shokunou/MurakumoModelSpec)
+    (:foreign-key :ongakuka-shokunou/entityId))
+
+  (relation :ongakuka-shokunou/catalogEntryInformedIteration
+    (:from :ongakuka-shokunou/BgmCatalogEntry)
     (:to :ongakuka-shokunou/GenerationIteration)
     (:foreign-key :ongakuka-shokunou/entityId))
+
+  (relation :ongakuka-shokunou/modelSpecConstrainedByXmile
+    (:from :ongakuka-shokunou/MurakumoModelSpec)
+    (:to :ongakuka-shokunou/XmileComposerSpec)
+    (:foreign-key :ongakuka-shokunou/entityId))
+
+  (cross-relation :ongakuka-shokunou/ongakukaShokunouToRepositoryAnchor
+    (:from :ongakuka-shokunou/BgmCatalogEntry)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :ongakuka-shokunou/repositoryAnchorId))
+
+  (cross-relation :ongakuka-shokunou/ongakukaShokunouToCanonicalParent
+    (:from :ongakuka-shokunou/BgmCatalogEntry)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :ongakuka-shokunou/canonicalTargetId))
 
   (action :ongakuka-shokunou/register-catalog-entry
     (:target :ongakuka-shokunou/BgmCatalogEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new BGM track entry into the DOVA-SYNDROME / Incompetech catalog ledger."))
-
-  (action :ongakuka-shokunou/score-generation-iteration
-    (:target :ongakuka-shokunou/GenerationIteration)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Apply fitness and Elo scoring to a generation iteration based on quality-authority model evaluation."))
-
-  (action :ongakuka-shokunou/adopt-model-spec
-    (:target :ongakuka-shokunou/MurakumoModelSpec)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Mark a Murakumo model specification as adopted for production use in the generation pipeline."))
-
-  (action :ongakuka-shokunou/validate-xmile-conformance
-    (:target :ongakuka-shokunou/XmileComposerSpec)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Run conformance validation of an XMile composer specification against the world-composer schema."))
+    (:meaning "Register a new BGM catalog entry from DOVA-SYNDROME or Incompetech source libraries into the governed ledger."))
 
   (action :ongakuka-shokunou/launch-fleet-run
     (:target :ongakuka-shokunou/FleetRunRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiate a new fleet run to execute the coscientist music generation loop across configured genres."))
+    (:meaning "Initiate a new fleet run across genre targets using the coscientist generation loop with specified model backend."))
+
+  (action :ongakuka-shokunou/score-generation-iteration
+    (:target :ongakuka-shokunou/GenerationIteration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply fitness scoring and Elo ranking to a completed generation iteration within the evolve loop."))
+
+  (action :ongakuka-shokunou/adopt-model-spec
+    (:target :ongakuka-shokunou/MurakumoModelSpec)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register or adopt a new Murakumo model specification with quality-authority and generation parameters."))
+
+  (action :ongakuka-shokunou/validate-xmile-conformance
+    (:target :ongakuka-shokunou/XmileComposerSpec)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run conformance validation against an XMile world-composer specification and update validation status."))
 
 )
