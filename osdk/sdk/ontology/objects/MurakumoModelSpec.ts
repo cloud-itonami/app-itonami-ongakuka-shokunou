@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GenerationIteration } from './GenerationIteration.js';
+import type { XmileComposerSpec } from './XmileComposerSpec.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,39 @@ import type {
 
 export namespace MurakumoModelSpec {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deploymentTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'generationSteps'
     | 'governanceStatus'
-    | 'isAdopted'
-    | 'isQualityAuthority'
-    | 'modelFamily'
+    | 'inputParamPath'
     | 'modelName'
+    | 'ontologyVerificationState'
+    | 'qualityAuthority'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly generationIteration: $SingleLinkAccessor<GenerationIteration>;
+    readonly constrainingXmileSpecs: XmileComposerSpec.ObjectSet;
+    readonly referencingIterations: $SingleLinkAccessor<GenerationIteration>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeploymentTimestamp'
+     *   display name: 'CreatedAt'
      */
-    readonly deploymentTimestamp: $PropType['timestamp'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +72,45 @@ export namespace MurakumoModelSpec {
     /**
      *   property status: active
      *
+     *   display name: 'GenerationSteps'
+     */
+    readonly generationSteps: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAdopted'
+     *   display name: 'InputParamPath'
      */
-    readonly isAdopted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsQualityAuthority'
-     */
-    readonly isQualityAuthority: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ModelFamily'
-     */
-    readonly modelFamily: $PropType['string'] | undefined;
+    readonly inputParamPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ModelName'
      */
     readonly modelName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'QualityAuthority'
+     */
+    readonly qualityAuthority: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +153,7 @@ export interface MurakumoModelSpec extends $ObjectTypeDefinition {
     strictProps: MurakumoModelSpec.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MurakumoModelSpec';
-    description: 'Specification for a music generation model hosted on the cloud-murakumo platform.';
+    description: 'Specification for a Murakumo music model configuration including quality-authority and generation parameters.';
     displayName: 'Murakumo Model Specification';
     icon: {
       type: 'blueprint';
@@ -146,13 +162,14 @@ export interface MurakumoModelSpec extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      generationIteration: $ObjectMetadata.Link<GenerationIteration, false>;
+      constrainingXmileSpecs: $ObjectMetadata.Link<XmileComposerSpec, true>;
+      referencingIterations: $ObjectMetadata.Link<GenerationIteration, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +178,15 @@ export interface MurakumoModelSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeploymentTimestamp'
+       *   display name: 'CreatedAt'
        */
-      deploymentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +208,45 @@ export interface MurakumoModelSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GenerationSteps'
+       */
+      generationSteps: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAdopted'
+       *   display name: 'InputParamPath'
        */
-      isAdopted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsQualityAuthority'
-       */
-      isQualityAuthority: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ModelFamily'
-       */
-      modelFamily: $PropertyDef<'string', 'nullable', 'single'>;
+      inputParamPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ModelName'
        */
       modelName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'QualityAuthority'
+       */
+      qualityAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,31 +17,33 @@ import type {
 
 export namespace FleetRunRecord {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'genreCount'
     | 'governanceStatus'
-    | 'isSuccessful'
-    | 'runnerType'
-    | 'startedAt'
+    | 'modelBackend'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'runTimestamp'
+    | 'status'
+    | 'targetGenre'
     | 'totalIterations'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containedIterations: GenerationIteration.ObjectSet;
+    readonly iterations: GenerationIteration.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,33 +71,45 @@ export namespace FleetRunRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GenreCount'
-     */
-    readonly genreCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsSuccessful'
+     *   display name: 'ModelBackend'
      */
-    readonly isSuccessful: $PropType['boolean'] | undefined;
+    readonly modelBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunnerType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runnerType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunTimestamp'
+     */
+    readonly runTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetGenre'
+     */
+    readonly targetGenre: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface FleetRunRecord extends $ObjectTypeDefinition {
     strictProps: FleetRunRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FleetRunRecord';
-    description: 'A record of a single fleet run executing the coscientist music generation pipeline across genres.';
+    description: 'A record of a single fleet execution run across genre targets using the coscientist generation loop.';
     displayName: 'Fleet Run Record';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface FleetRunRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containedIterations: $ObjectMetadata.Link<GenerationIteration, true>;
+      iterations: $ObjectMetadata.Link<GenerationIteration, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +182,9 @@ export interface FleetRunRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,33 +212,45 @@ export interface FleetRunRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GenreCount'
-       */
-      genreCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsSuccessful'
+       *   display name: 'ModelBackend'
        */
-      isSuccessful: $PropertyDef<'boolean', 'nullable', 'single'>;
+      modelBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunnerType'
+       *   display name: 'OntologyVerificationState'
        */
-      runnerType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunTimestamp'
+       */
+      runTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetGenre'
+       */
+      targetGenre: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

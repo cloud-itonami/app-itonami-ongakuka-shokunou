@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace scoreGenerationIteration {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,11 +29,11 @@ export namespace scoreGenerationIteration {
       nullable: false;
       type: 'boolean';
     };
-    eloScore: {
-      displayName: 'EloScore';
+    eloRank: {
+      displayName: 'EloRank';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
     };
     entityId: {
       displayName: 'EntityId';
@@ -44,13 +50,13 @@ export namespace scoreGenerationIteration {
     fitnessScore: {
       displayName: 'FitnessScore';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
-    genreProfile: {
-      displayName: 'GenreProfile';
+    genreTarget: {
+      displayName: 'GenreTarget';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     governanceStatus: {
@@ -59,8 +65,8 @@ export namespace scoreGenerationIteration {
       nullable: false;
       type: 'string';
     };
-    isAdopted: {
-      displayName: 'IsAdopted';
+    isEvolved: {
+      displayName: 'IsEvolved';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -68,13 +74,25 @@ export namespace scoreGenerationIteration {
     iterationTimestamp: {
       displayName: 'IterationTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    modelFamily: {
-      displayName: 'ModelFamily';
+    modelSpecRef: {
+      displayName: 'ModelSpecRef';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +110,36 @@ export namespace scoreGenerationIteration {
   };
 
   /**
-   * Apply fitness and Elo scoring to a generation iteration based on quality-authority model evaluation.
+   * Apply fitness scoring and Elo ranking to a completed generation iteration within the evolve loop.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly eloScore: ActionParam.PrimitiveType<'double'>;
+    readonly eloRank: ActionParam.PrimitiveType<'integer'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fitnessScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly fitnessScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly genreProfile: ActionParam.PrimitiveType<'string'>;
+    readonly genreTarget?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAdopted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isEvolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly iterationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly iterationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly modelFamily: ActionParam.PrimitiveType<'string'>;
+    readonly modelSpecRef?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace scoreGenerationIteration {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Apply fitness and Elo scoring to a generation iteration based on quality-authority model evaluation.
+     * Apply fitness scoring and Elo ranking to a completed generation iteration within the evolve loop.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: scoreGenerationIteration.Params,
@@ -140,30 +164,33 @@ export namespace scoreGenerationIteration {
 }
 
 /**
- * Apply fitness and Elo scoring to a generation iteration based on quality-authority model evaluation.
+ * Apply fitness scoring and Elo ranking to a completed generation iteration within the evolve loop.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} eloScore
+ * @param {ActionParam.PrimitiveType<"integer">} eloRank
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} [fitnessScore]
- * @param {ActionParam.PrimitiveType<"string">} genreProfile
+ * @param {ActionParam.PrimitiveType<"double">} fitnessScore
+ * @param {ActionParam.PrimitiveType<"string">} [genreTarget]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAdopted]
- * @param {ActionParam.PrimitiveType<"timestamp">} [iterationTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} modelFamily
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEvolved]
+ * @param {ActionParam.PrimitiveType<"timestamp">} iterationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [modelSpecRef]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface scoreGenerationIteration extends ActionDefinition<scoreGenerationIteration.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'scoreGenerationIteration';
-    description: 'Apply fitness and Elo scoring to a generation iteration based on quality-authority model evaluation.';
+    description: 'Apply fitness scoring and Elo ranking to a completed generation iteration within the evolve loop.';
     displayName: 'Score Generation Iteration';
     modifiedEntities: {
       GenerationIteration: {

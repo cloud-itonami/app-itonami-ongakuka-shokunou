@@ -15,7 +15,9 @@ export {
   BgmCatalogEntry,
   FleetRunRecord,
   GenerationIteration,
+  RepositoryAnchor,
   MurakumoModelSpec,
+  SekaiShushuDomain,
   XmileComposerSpec,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

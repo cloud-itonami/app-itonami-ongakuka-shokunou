@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BgmCatalogEntry } from './BgmCatalogEntry.js';
 import type { GenerationIteration } from './GenerationIteration.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,25 +17,39 @@ import type {
 
 export namespace AudioArtifact {
   export type PropertyKeys =
+    | 'artifactPath'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'durationSeconds'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'filePath'
     | 'format'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'producedAt'
+    | 'repositoryAnchorId'
     | 'sampleRateHz'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalogEntry: $SingleLinkAccessor<BgmCatalogEntry>;
-    readonly generationIteration: $SingleLinkAccessor<GenerationIteration>;
+    readonly sourceIteration: $SingleLinkAccessor<GenerationIteration>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactPath'
+     */
+    readonly artifactPath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,12 +83,6 @@ export namespace AudioArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'FilePath'
-     */
-    readonly filePath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'Format'
      */
     readonly format: $PropType['string'] | undefined;
@@ -88,9 +95,21 @@ export namespace AudioArtifact {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProducedAt'
      */
     readonly producedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface AudioArtifact extends $ObjectTypeDefinition {
     strictProps: AudioArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AudioArtifact';
-    description: 'A generated or catalog audio file artifact (WAV) produced by the music generation pipeline.';
+    description: 'A generated audio file artifact produced by the coscientist or ACE-Step generation pipeline.';
     displayName: 'Audio Artifact';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,30 @@ export interface AudioArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogEntry: $ObjectMetadata.Link<BgmCatalogEntry, false>;
-      generationIteration: $ObjectMetadata.Link<GenerationIteration, false>;
+      sourceIteration: $ObjectMetadata.Link<GenerationIteration, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactPath'
+       */
+      artifactPath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,12 +224,6 @@ export interface AudioArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FilePath'
-       */
-      filePath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'Format'
        */
       format: $PropertyDef<'string', 'nullable', 'single'>;
@@ -212,9 +236,21 @@ export interface AudioArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProducedAt'
        */
       producedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

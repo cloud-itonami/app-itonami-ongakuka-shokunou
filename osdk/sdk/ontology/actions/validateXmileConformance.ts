@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateXmileConformance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    composerRole: {
-      displayName: 'ComposerRole';
+    actorRole: {
+      displayName: 'ActorRole';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     conformanceLevel: {
@@ -53,14 +59,32 @@ export namespace validateXmileConformance {
       nullable: false;
       type: 'string';
     };
+    isValidated: {
+      displayName: 'IsValidated';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     lastValidatedAt: {
       displayName: 'LastValidatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    specName: {
-      displayName: 'SpecName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    specPath: {
+      displayName: 'SpecPath';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,10 +104,12 @@ export namespace validateXmileConformance {
   };
 
   /**
-   * Run conformance validation of an XMile composer specification against the world-composer schema.
+   * Run conformance validation against an XMile world-composer specification and update validation status.
    */
   export interface Params {
-    readonly composerRole: ActionParam.PrimitiveType<'string'>;
+    readonly actorRole: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly conformanceLevel: ActionParam.PrimitiveType<'string'>;
 
@@ -97,9 +123,15 @@ export namespace validateXmileConformance {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isValidated?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly lastValidatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly specName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly specPath: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace validateXmileConformance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run conformance validation of an XMile composer specification against the world-composer schema.
+     * Run conformance validation against an XMile world-composer specification and update validation status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateXmileConformance.Params,
@@ -124,28 +156,32 @@ export namespace validateXmileConformance {
 }
 
 /**
- * Run conformance validation of an XMile composer specification against the world-composer schema.
+ * Run conformance validation against an XMile world-composer specification and update validation status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} composerRole
+ * @param {ActionParam.PrimitiveType<"string">} actorRole
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} conformanceLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isValidated]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastValidatedAt]
- * @param {ActionParam.PrimitiveType<"string">} specName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} specPath
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateXmileConformance extends ActionDefinition<validateXmileConformance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateXmileConformance';
-    description: 'Run conformance validation of an XMile composer specification against the world-composer schema.';
+    description: 'Run conformance validation against an XMile world-composer specification and update validation status.';
     displayName: 'Validate XMile Conformance';
     modifiedEntities: {
       XmileComposerSpec: {

@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace launchFleetRun {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completedAt: {
-      displayName: 'CompletedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,40 +41,52 @@ export namespace launchFleetRun {
       nullable: false;
       type: 'string';
     };
-    genreCount: {
-      displayName: 'GenreCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isSuccessful: {
-      displayName: 'IsSuccessful';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    runnerType: {
-      displayName: 'RunnerType';
+    modelBackend: {
+      displayName: 'ModelBackend';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runTimestamp: {
+      displayName: 'RunTimestamp';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
+    };
+    status: {
+      displayName: 'Status';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetGenre: {
+      displayName: 'TargetGenre';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     totalIterations: {
       displayName: 'TotalIterations';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     updatedAt: {
@@ -92,10 +104,10 @@ export namespace launchFleetRun {
   };
 
   /**
-   * Initiate a new fleet run to execute the coscientist music generation loop across configured genres.
+   * Initiate a new fleet run across genre targets using the coscientist generation loop with specified model backend.
    */
   export interface Params {
-    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +117,21 @@ export namespace launchFleetRun {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly genreCount: ActionParam.PrimitiveType<'integer'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSuccessful?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly modelBackend: ActionParam.PrimitiveType<'string'>;
 
-    readonly runnerType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalIterations: ActionParam.PrimitiveType<'integer'>;
+    readonly runTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetGenre: ActionParam.PrimitiveType<'string'>;
+
+    readonly totalIterations?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace launchFleetRun {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate a new fleet run to execute the coscientist music generation loop across configured genres.
+     * Initiate a new fleet run across genre targets using the coscientist generation loop with specified model backend.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: launchFleetRun.Params,
@@ -140,30 +156,32 @@ export namespace launchFleetRun {
 }
 
 /**
- * Initiate a new fleet run to execute the coscientist music generation loop across configured genres.
+ * Initiate a new fleet run across genre targets using the coscientist generation loop with specified model backend.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} genreCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSuccessful]
- * @param {ActionParam.PrimitiveType<"string">} runnerType
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
- * @param {ActionParam.PrimitiveType<"integer">} totalIterations
+ * @param {ActionParam.PrimitiveType<"string">} modelBackend
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} runTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"string">} targetGenre
+ * @param {ActionParam.PrimitiveType<"integer">} [totalIterations]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface launchFleetRun extends ActionDefinition<launchFleetRun.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'launchFleetRun';
-    description: 'Initiate a new fleet run to execute the coscientist music generation loop across configured genres.';
+    description: 'Initiate a new fleet run across genre targets using the coscientist generation loop with specified model backend.';
     displayName: 'Launch Fleet Run';
     modifiedEntities: {
       FleetRunRecord: {

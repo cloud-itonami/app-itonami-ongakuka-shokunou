@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GenerationIteration } from './GenerationIteration.js';
+import type { MurakumoModelSpec } from './MurakumoModelSpec.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,39 @@ import type {
 
 export namespace XmileComposerSpec {
   export type PropertyKeys =
-    | 'composerRole'
+    | 'actorRole'
+    | 'canonicalTargetId'
     | 'conformanceLevel'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isValidated'
     | 'lastValidatedAt'
-    | 'specName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'specPath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly constrainedIterations: GenerationIteration.ObjectSet;
+    readonly constrainedModelSpecs: $SingleLinkAccessor<MurakumoModelSpec>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComposerRole'
+     *   display name: 'ActorRole'
      */
-    readonly composerRole: $PropType['string'] | undefined;
+    readonly actorRole: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +89,33 @@ export namespace XmileComposerSpec {
     /**
      *   property status: active
      *
+     *   display name: 'IsValidated'
+     */
+    readonly isValidated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LastValidatedAt'
      */
     readonly lastValidatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly specName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpecPath'
+     */
+    readonly specPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface XmileComposerSpec extends $ObjectTypeDefinition {
     strictProps: XmileComposerSpec.StrictProps;
     requiredProps: 'entityId';
     apiName: 'XmileComposerSpec';
-    description: 'An XMile world-composer specification defining cinematic or game music composition parameters.';
+    description: 'Specification for an XMile world-composer actor defining musical structure and conformance rules.';
     displayName: 'XMile Composer Specification';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface XmileComposerSpec extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constrainedIterations: $ObjectMetadata.Link<GenerationIteration, true>;
+      constrainedModelSpecs: $ObjectMetadata.Link<MurakumoModelSpec, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +182,15 @@ export interface XmileComposerSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComposerRole'
+       *   display name: 'ActorRole'
        */
-      composerRole: $PropertyDef<'string', 'nullable', 'single'>;
+      actorRole: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +230,33 @@ export interface XmileComposerSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsValidated'
+       */
+      isValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LastValidatedAt'
        */
       lastValidatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecName'
+       *   display name: 'OntologyVerificationState'
        */
-      specName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpecPath'
+       */
+      specPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
